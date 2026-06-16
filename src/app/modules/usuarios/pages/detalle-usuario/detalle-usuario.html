@@ -1,0 +1,15 @@
+<h2>Detalle del usuario</h2>
+
+<div *ngIf="usuario; else noEncontrado">
+  <h3>{{ usuario.nombre }}</h3>
+
+  <p>Email: {{ usuario.email }}</p>
+  <p>Rol: {{ usuario.rol }}</p>
+  <p>Estado: {{ usuario.activo ? 'Activo' : 'Inactivo' }}</p>
+</div>
+
+<ng-template #noEncontrado>
+  <p>Usuario no encontrado.</p>
+</ng-template>
+
+<a routerLink="/usuarios">Volver a usuarios</a>

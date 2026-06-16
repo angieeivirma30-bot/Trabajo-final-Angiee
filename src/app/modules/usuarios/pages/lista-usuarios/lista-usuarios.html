@@ -1,0 +1,50 @@
+<h2>Usuarios</h2>
+
+<p>
+  <a routerLink="/usuarios/crear">
+    ➕ Crear Usuario
+  </a>
+</p>
+
+<hr>
+
+<ul>
+  <li *ngFor="let usuario of usuarios">
+
+    <strong>{{ usuario.nombre }}</strong>
+
+    <br>
+
+    Email: {{ usuario.email }}
+
+    <br>
+
+    Rol: {{ usuario.rol }}
+
+    <br>
+
+    Estado:
+    {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+
+    <br><br>
+
+    <a [routerLink]="['/usuarios', usuario.id]">
+      Ver detalle
+    </a>
+
+    |
+
+    <button (click)="cambiarEstado(usuario.id)">
+      Cambiar Estado
+    </button>
+
+    |
+
+    <button (click)="eliminarUsuario(usuario.id)">
+      Eliminar
+    </button>
+
+    <hr>
+
+  </li>
+</ul>
